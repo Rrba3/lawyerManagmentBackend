@@ -1,0 +1,208 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Permission {
+  CREATE_CLIENT
+  READ_CLIENT
+  UPDATE_CLIENT
+  DELETE_CLIENT
+
+  CREATE_LAWSUIT
+  READ_LAWSUIT
+  UPDATE_LAWSUIT
+  DELETE_LAWSUIT
+
+  CREATE_PAYMENT
+  READ_PAYMENT
+  UPDATE_PAYMENT
+  DELETE_PAYMENT
+}
+
+model User {
+  id           Int     @id @default(autoincrement())
+  email        String  @unique
+  passwordHash String
+  name         String
+  avatar       String?
+  phone        String
+  nationality  String
+  country      String
+  city         String
+  governate    String
+  adress       String
+  postal_code  String
+  is_admin     Boolean @default(false)
+  role         Role?   @relation(fields: [roleId], references: [id])
+  roleId       Int?
+  client       Client?
+}
+
+model Role {
+  id          Int          @id @default(autoincrement())
+  name        String
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  permissions Permission[]
+  users       User[]
+}
+
+model Client {
+  id                        Int             @id @default(autoincrement())
+  code                      String          @unique
+  tax_identification_number String          @unique
+  company_name              String
+  max_unpaid_money          Decimal
+  initial_unpaid_money      Decimal?
+  is_archived               Boolean         @default(false)
+  user                      User            @relation(fields: [userId], references: [id])
+  userId                    Int             @unique
+  client_type               ClientType      @relation(fields: [client_type_id], references: [id])
+  client_type_id            String
+  sector                    Sector?         @relation(fields: [sectorId], references: [id])
+  sectorId                  String?
+  createdAt                 DateTime        @default(now())
+  updatedAt                 DateTime        @updatedAt
+  clientLawsuits            ClientLawsuit[]
+}
+
+model ClientType {
+  id              String   @id
+  name            String   @unique
+  visible_columns Json
+  discount        Decimal
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  clients         Client[]
+}
+
+model Sector {
+  id        String   @id
+  name      String   @unique
+  code      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  clients   Client[]
+}
+
+// model Payment {
+//   id String @id @default(uuid())
+
+// }
+
+// model PaymentType {
+// }
+
+model Lawsuit {
+  id              String          @id @default(uuid())
+  case_number     String          @unique
+  lawsuit_type    LawsuitType     @relation(fields: [lawsuit_type_id], references: [id])
+  lawsuit_type_id String
+  court           Court?          @relation(fields: [courtId], references: [id])
+  courtId         String?
+  clientLawsuits  ClientLawsuit[]
+  attachments     Attachments[]
+  progress        Progress[]
+  lawsuitTags     LawsuitTag[]
+}
+
+model LawsuitType {
+  id        String    @id @default(uuid())
+  name      String    @unique
+  color     String
+  lawsuits  Lawsuit[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Court {
+  id          String    @id @default(uuid())
+  name        String    @unique
+  country     String
+  city        String
+  governate   String?
+  postal_code String?
+  address     String?
+  phone       String?   @unique
+  email       String?   @unique
+  lawsuits    Lawsuit[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Attachments {
+  id        String   @id @default(uuid())
+  name      String
+  extension String
+  path      String
+  lawsuit   Lawsuit  @relation(fields: [lawsuitId], references: [id])
+  lawsuitId String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Progress {
+  id          String    @id @default(uuid())
+  name        String
+  description String?
+  order       Int
+  startDate   DateTime?
+  endDate     DateTime?
+  status      Status    @relation(fields: [statusId], references: [id])
+  statusId    String
+  lawsuit     Lawsuit   @relation(fields: [lawsuitId], references: [id])
+  lawsuitId   String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Status {
+  id         String     @id @default(uuid())
+  name       String
+  color      String
+  progresses Progress[]
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+}
+
+model Tag {
+  id        String       @id @default(uuid())
+  name      String
+  color     String
+  lawsuits  LawsuitTag[]
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+}
+
+model LawsuitTag {
+  id        String   @id @default(uuid())
+  lawsuit   Lawsuit  @relation(fields: [lawsuitId], references: [id])
+  lawsuitId String
+  tag       Tag      @relation(fields: [tagId], references: [id])
+  tagId     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([lawsuitId, tagId])
+}
+
+model ClientLawsuit {
+  id        String   @id @default(uuid())
+  client    Client   @relation(fields: [clientId], references: [id])
+  clientId  Int
+  lawsuit   Lawsuit  @relation(fields: [lawsuitId], references: [id])
+  lawsuitId String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
