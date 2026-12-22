@@ -7,12 +7,13 @@ import { PrismaExceptionFilter } from './prisma/prisma-exception.filter';
 import { UsersModule } from './components/users/users.module';
 import { ClientTypesModule } from './components/client-types/client-types.module';
 import { SectorsModule } from './components/sectors/sectors.module';
+import { LawsuitsModule } from './components/lawsuits/lawsuits.module';
 import { RolesModule } from './components/roles/roles.module';
 import { AuthModule } from './components/auth/auth.module';
 import { ConfigModule } from '@nestjs/config';
 
 @Module({
-  imports: [PrismaModule, UsersModule, ClientTypesModule, SectorsModule, RolesModule, AuthModule, ConfigModule.forRoot({
+  imports: [PrismaModule, UsersModule, ClientTypesModule, SectorsModule, LawsuitsModule, RolesModule, AuthModule, ConfigModule.forRoot({
     isGlobal: true,
   }),
     AuthModule,],
