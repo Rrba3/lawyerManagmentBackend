@@ -5,12 +5,13 @@ import { AppService } from './app.service';
 import { PrismaModule } from './prisma/prisma.module';
 import { PrismaExceptionFilter } from './prisma/prisma-exception.filter';
 import { UsersModule } from './components/users/users.module';
+import { ClientTypesModule } from './components/client-types/client-types.module';
 import { RolesModule } from './components/roles/roles.module';
 import { AuthModule } from './components/auth/auth.module';
 import { ConfigModule } from '@nestjs/config';
 
 @Module({
-  imports: [PrismaModule, UsersModule, RolesModule, AuthModule, ConfigModule.forRoot({
+  imports: [PrismaModule, UsersModule, ClientTypesModule, RolesModule, AuthModule, ConfigModule.forRoot({
     isGlobal: true,
   }),
     AuthModule,],
