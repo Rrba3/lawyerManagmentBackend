@@ -9,11 +9,12 @@ import { ClientTypesModule } from './components/client-types/client-types.module
 import { SectorsModule } from './components/sectors/sectors.module';
 import { LawsuitsModule } from './components/lawsuits/lawsuits.module';
 import { RolesModule } from './components/roles/roles.module';
+import { LawSuitTypesModule } from './components/law-suit-types/law-suit-types.module';
 import { AuthModule } from './components/auth/auth.module';
 import { ConfigModule } from '@nestjs/config';
 
 @Module({
-  imports: [PrismaModule, UsersModule, ClientTypesModule, SectorsModule, LawsuitsModule, RolesModule, AuthModule, ConfigModule.forRoot({
+  imports: [PrismaModule, UsersModule, ClientTypesModule, SectorsModule, LawsuitsModule, LawSuitTypesModule, RolesModule, AuthModule, ConfigModule.forRoot({
     isGlobal: true,
   }),
     AuthModule,],
