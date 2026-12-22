@@ -84,6 +84,9 @@ Implement:
 - Do not overwrite existing modules.
 - Do not introduce unnecessary abstractions.
 - Inspect relations before deciding which fields to expose.
+- Do not generate unit tests or test files (*.spec.ts or *.e2e-spec.ts).
+- Do not create Jest mocks or testing modules.
+- Only generate the CRUD implementation files and DTOs.
 
 
 ## Reference files
