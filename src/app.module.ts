@@ -14,11 +14,12 @@ import { TagsModule } from './components/tags/tags.module';
 import { ProgressesModule } from './components/progresses/progresses.module';
 import { StatusesModule } from './components/statuses/statuses.module';
 import { AttachmentsModule } from './components/attachments/attachments.module';
+import { CourtsModule } from './components/courts/courts.module';
 import { AuthModule } from './components/auth/auth.module';
 import { ConfigModule } from '@nestjs/config';
 
 @Module({
-  imports: [PrismaModule, UsersModule, ClientTypesModule, SectorsModule, LawsuitsModule, LawSuitTypesModule, TagsModule, ProgressesModule, StatusesModule, AttachmentsModule, RolesModule, AuthModule, ConfigModule.forRoot({
+  imports: [PrismaModule, UsersModule, ClientTypesModule, SectorsModule, LawsuitsModule, LawSuitTypesModule, TagsModule, ProgressesModule, StatusesModule, AttachmentsModule, CourtsModule, RolesModule, AuthModule, ConfigModule.forRoot({
     isGlobal: true,
   }),
     AuthModule,],
