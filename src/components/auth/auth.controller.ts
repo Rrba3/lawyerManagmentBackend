@@ -1,7 +1,10 @@
-import { Body, Controller, Delete, Get, HttpStatus, Param, ParseIntPipe, Patch, Post, Put, Res } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpStatus, Param, ParseIntPipe, Patch, Post, Put, Req, Res, UseGuards } from '@nestjs/common';
 import { ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
+import { JwtRefreshGuard } from '../../auth/guards/jwt-refresh/jwt-refresh.guard';
+import { JwtAccessGuard } from '../../auth/guards/jwt-access/jwt-access.guard';
+import { UpdatePasswordDto } from './dto/update-password.dto';
 
 
 @Controller('auth')
@@ -25,6 +28,18 @@ export class AuthController {
 
         return loggedInUser
 
+    }
+
+    @Post('refresh')
+    @UseGuards(JwtRefreshGuard)
+    async refresh(@Req() req: Request & { user: { id: number } }) {
+        return this.authService.refreshTokens(req.user);
+    }
+
+    @Patch('update-password')
+    @UseGuards(JwtAccessGuard)
+    async updatePassword(@Req() req: Request & { user: { id: number } }, @Body() body: UpdatePasswordDto) {
+        return this.authService.updatePassword(req.user.id, body)
     }
 
 } 

@@ -182,12 +182,6 @@ describe('PrismaExceptionFilter', () => {
         email: 'john@example.com',
         password: 'StrongPassword123!',
         phone: '+21612345678',
-        nationality: 'Tunisian',
-        country: 'Tunisia',
-        city: 'Sfax',
-        governate: 'Sfax',
-        adress: '123 Avenue Habib Bourguiba',
-        postal_code: '3000',
         roleId: 1,
       }),
     ).rejects.toBeInstanceOf(Prisma.PrismaClientKnownRequestError);

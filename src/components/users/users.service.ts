@@ -1,5 +1,5 @@
-import * as bcrypt from "bcrypt";
 import { Injectable, NotFoundException } from '@nestjs/common';
+import * as bcrypt from "bcrypt";
 
 import { PrismaService } from "../../prisma/prisma.service";
 import { CreateUserDto } from "./dto/create-user.dto";
@@ -20,12 +20,6 @@ export class UsersService {
                 email: data.email,
                 passwordHash,
                 phone: data.phone,
-                nationality: data.nationality,
-                country: data.country,
-                city: data.city,
-                governate: data.governate,
-                adress: data.adress,
-                postal_code: data.postal_code,
                 roleId: data.roleId,
             },
             select: {
@@ -97,12 +91,6 @@ export class UsersService {
                 email: true,
                 avatar: true,
                 phone: true,
-                nationality: true,
-                country: true,
-                city: true,
-                governate: true,
-                adress: true,
-                postal_code: true,
             },
 
         }

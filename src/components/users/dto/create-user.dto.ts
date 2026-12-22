@@ -38,36 +38,6 @@ export class CreateUserDto {
     @IsString()
     readonly phone: string;
 
-    @ApiProperty({ example: 'Tunisian' })
-    @IsNotEmpty()
-    @IsString()
-    readonly nationality: string;
-
-    @ApiProperty({ example: 'Tunisia' })
-    @IsNotEmpty()
-    @IsString()
-    readonly country: string;
-
-    @ApiProperty({ example: 'Sfax' })
-    @IsNotEmpty()
-    @IsString()
-    readonly city: string;
-
-    @ApiProperty({ example: 'Sfax' })
-    @IsNotEmpty()
-    @IsString()
-    readonly governate: string;
-
-    @ApiProperty({ example: '123 Avenue Habib Bourguiba' })
-    @IsNotEmpty()
-    @IsString()
-    readonly adress: string;
-
-    @ApiProperty({ example: '3000' })
-    @IsNotEmpty()
-    @IsString()
-    readonly postal_code: string;
-
     @ApiPropertyOptional({ example: false, default: false })
     @IsOptional()
     @IsBoolean()
