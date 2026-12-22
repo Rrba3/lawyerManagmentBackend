@@ -37,12 +37,6 @@ model User {
   name         String
   avatar       String?
   phone        String
-  nationality  String
-  country      String
-  city         String
-  governate    String
-  adress       String
-  postal_code  String
   is_admin     Boolean  @default(false)
   role         Role?    @relation(fields: [roleId], references: [id])
   roleId       Int?
@@ -60,9 +54,17 @@ model Role {
 
 model Client {
   id                        Int             @id @default(autoincrement())
-  code                      String          @unique
-  tax_identification_number String          @unique
-  company_name              String
+  name                      String
+  email                     String          @unique
+  phone                     String
+  nationality               String
+  country                   String
+  city                      String
+  governate                 String
+  adress                    String
+  postal_code               String
+  tax_identification_number String?         @unique
+  company_name              String?
   max_unpaid_money          Decimal
   initial_unpaid_money      Decimal?
   is_archived               Boolean         @default(false)
